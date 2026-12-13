@@ -1,0 +1,5 @@
+# Zeilenenden im Repo immer LF (Container laufen auf Linux)
+* text=auto eol=lf
+*.woff2 binary
+*.png binary
+*.jpg binary
