@@ -11,7 +11,7 @@ Quelle: Vault `75_LALBEAUTY/Wissen/W-0011` (inkl. «Sicherheit in Phase 1»), E-
 - [x] `content/site.json` (Studio-Angaben)
 - [x] nginx-Konfiguration mit Security-Headern (HSTS, CSP nur `self`, XCTO, Referrer, Permissions) und X-Robots-Tag
 - [x] docker-compose `lalbeauty-web`: fetch + web, read_only, no-new-privileges, cap_drop ALL, nicht root, Log-Rotation, Traefik-Labels, 301 www → lalbeauty.ch
-- [ ] Lokaler Test: Vorschau (Node) + Screenshots erledigt; `nginx -t` mit echter Konfiguration offen (Download nginx gesperrt)
+- [x] Lokaler Test mit nginx 1.28.3 (Windows): Konfiguration startet, Header, 404, robots.txt, 301 www geprüft; Screenshots Desktop + iPhone
 - [x] gitleaks über ganzes Repo, erster Commit
 - [ ] Nach OK Sinan: GitHub-Repo öffentlich, Secret Scanning + Push Protection, Dependabot-Alerts, Branch-Schutz `main`
 - [ ] Nach OK Sinan: Deploy auf VPS, DNS/Zertifikat prüfen

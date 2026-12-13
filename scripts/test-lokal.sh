@@ -49,6 +49,9 @@ EOF
 
 cd "$NGX"
 ./nginx.exe -p "$PREFIX/" -c conf/nginx.conf -t
-./nginx.exe -p "$PREFIX/" -c conf/nginx.conf &
+# Ausgabe lösen, sonst hält nginx eine Pipe (z. B. «| tail») offen
+./nginx.exe -p "$PREFIX/" -c conf/nginx.conf >/dev/null 2>&1 &
 sleep 1
-echo "läuft: http://localhost:8080  (stoppen: $0 \"$WORK\" stop)"
+echo "läuft: http://localhost:8080"
+echo "www-Test: curl -I -H 'Host: www.localhost' http://localhost:8080/"
+echo "stoppen:  $0 \"$WORK\" stop"
