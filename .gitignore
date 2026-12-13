@@ -1,0 +1,12 @@
+# Zugangsdaten: nie ins Repo (nur .env.example)
+.env
+.env.*
+!.env.example
+
+# Lokales
+node_modules/
+_zu_loeschen/
+.claude/settings.local.json
+*.log
+.DS_Store
+Thumbs.db

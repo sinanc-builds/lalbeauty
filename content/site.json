@@ -1,0 +1,29 @@
+{
+  "_hinweis": "Einzige Inhaltsdatei der Website. Ab Phase 2 liest das Build-Skript diese Datei. Werte mit «⚠» sind Platzhalter und vor Go-live zu ersetzen.",
+  "studio": {
+    "name": "L’AL Beauty",
+    "slogan": "Less Drama. More Lashes.",
+    "inhaberin": "Ahu Gibilisco",
+    "strasse": "Zürcherstrasse 1",
+    "plz_ort": "8104 Weiningen ZH",
+    "telefon": "079 672 99 55",
+    "telefon_link": "+41796729955",
+    "whatsapp": "⚠ noch nicht bestätigt",
+    "email": "ahu@lalbeauty.ch",
+    "instagram": "lalbeautybyahu",
+    "instagram_url": "https://www.instagram.com/lalbeautybyahu"
+  },
+  "arbeitszeiten": [
+    { "tag": "Montag", "zeiten": ["08.00–11.30", "13.30–19.00"] },
+    { "tag": "Mittwoch", "zeiten": ["16.00–20.00"] },
+    { "tag": "Samstag", "zeiten": ["08.00–13.00"] }
+  ],
+  "bereiche": ["Wimpern", "Permanent Make-up", "Körper", "Gesicht"],
+  "leistungen": "⚠ Leistungsmatrix (Behandlung, Dauer, Preis in CHF) folgt von der Inhaberin (A-0005)",
+  "regeln": {
+    "absage_stunden": 24
+  },
+  "seo": {
+    "indexieren": false
+  }
+}
