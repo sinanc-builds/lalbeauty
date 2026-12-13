@@ -16,8 +16,9 @@ Website von L’AL Beauty, Beauty-Studio in Weiningen ZH. Statische Seite, ausge
 
 ## Betrieb
 
-- `fetch` klont `main` aus diesem Repo und kopiert `site/` sowie `deploy/nginx/` in Volumes; `web` liefert read-only aus.
-- Änderungen gehen live, indem das Projekt auf dem Server neu gestartet wird.
+- `fetch` läuft dauerhaft (nicht als root): holt `main` beim Start und danach stündlich und kopiert `site/` sowie `deploy/nginx/` nur bei neuem Commit in die Volumes; `web` liefert read-only aus.
+- Inhalte gehen nach einem Push innert einer Stunde live. Geänderte nginx-Konfiguration braucht einen Neustart von `web`.
+- Nach einem Neustart des VPS füllt `fetch` die tmpfs-Volumes neu (einige Sekunden ohne Inhalt).
 - TLS über Let’s Encrypt (Traefik), `www` leitet per 301 auf `lalbeauty.ch` um.
 
 ## Go-live-Checkliste (noindex aufheben)

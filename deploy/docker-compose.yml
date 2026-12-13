@@ -1,6 +1,7 @@
 # Docker-Projekt lalbeauty-web (Muster vitrince-web, E-0032).
-# fetch holt main aus GitHub und legt site/ + nginx-Konfiguration in Volumes ab,
-# web (nginx) liefert read-only aus. Aktualisieren = Projekt neu starten.
+# fetch läuft dauerhaft: holt main beim Start und danach stündlich, kopiert nur bei neuem Commit
+# site/ + nginx-Konfiguration in die Volumes. web (nginx) liefert read-only aus.
+# Inhalte gehen so innert einer Stunde live; geänderte nginx-Konfiguration braucht einen Neustart von web.
 name: lalbeauty-web
 
 x-logging: &logging
@@ -25,16 +26,36 @@ services:
       - /tmp:size=64m,uid=101,gid=101
     entrypoint: ["/bin/sh", "-c"]
     command:
-      - >-
-        rm -rf /srv/site/* /srv/conf/* &&
-        git clone --quiet --depth 1 --branch main https://github.com/sinanc-builds/lalbeauty.git /tmp/r &&
-        cp -r /tmp/r/site/. /srv/site/ &&
-        cp /tmp/r/deploy/nginx/default.conf /tmp/r/deploy/nginx/headers.inc /srv/conf/ &&
-        chmod -R a+rX /srv/site /srv/conf
+      - |
+        REPO=https://github.com/sinanc-builds/lalbeauty.git
+        STAND=""
+        while true; do
+          NEU=$$(git ls-remote "$$REPO" refs/heads/main 2>/dev/null | cut -f1)
+          if [ -n "$$NEU" ] && [ "$$NEU" != "$$STAND" ]; then
+            rm -rf /tmp/r
+            if git clone --quiet --depth 1 --branch main "$$REPO" /tmp/r; then
+              rm -rf /srv/site/* /srv/conf/*
+              cp -r /tmp/r/site/. /srv/site/
+              cp /tmp/r/deploy/nginx/default.conf /tmp/r/deploy/nginx/headers.inc /srv/conf/
+              chmod -R a+rX /srv/site /srv/conf
+              STAND=$$NEU
+              echo "aktualisiert auf $$NEU"
+            fi
+            rm -rf /tmp/r
+          fi
+          sleep 3600
+        done
     volumes:
       - site:/srv/site
       - conf:/srv/conf
-    restart: "no"
+    # Healthy erst, wenn Inhalte und Konfiguration bereitliegen
+    healthcheck:
+      test: ["CMD-SHELL", "test -s /srv/site/index.html && test -s /srv/conf/default.conf"]
+      interval: 10s
+      timeout: 5s
+      start_period: 60s
+      retries: 3
+    restart: unless-stopped
     logging: *logging
 
   web:
@@ -42,7 +63,7 @@ services:
     image: nginxinc/nginx-unprivileged:1.28-alpine
     depends_on:
       fetch:
-        condition: service_completed_successfully
+        condition: service_healthy
     restart: unless-stopped
     tmpfs:
       - /tmp:size=16m,uid=101,gid=101
@@ -64,7 +85,8 @@ services:
       traefik.http.routers.lalbeauty.service: lalbeauty
       traefik.http.services.lalbeauty.loadbalancer.server.port: "8080"
 
-# Inhalte werden bei jedem Start neu geholt: tmpfs-Volumes, beschreibbar für Benutzer 101
+# tmpfs-Volumes, beschreibbar für Benutzer 101 (kein root nötig). Nach einem Neustart des VPS
+# startet fetch dank restart: unless-stopped wieder und füllt sie neu; web startet neu, bis die Konfiguration da ist.
 volumes:
   site:
     driver_opts: { type: tmpfs, device: tmpfs, o: "size=64m,uid=101,gid=101,mode=0755" }
