@@ -30,6 +30,6 @@ Quelle: Mockup v3 (Stand 13.12., 23:22), W-0012, W-0013, E-0039, E-0044, E-0048,
 - [x] Impressum + Datenschutz über dasselbe Gerüst
 - [x] GitHub Action: prüft, dass `site/` zu `site.json` passt
 - [x] Lokaler Test (nginx), Header, keine Fremdanfragen, Screenshots Desktop + iPhone
-- [ ] Abnahme Sinan
+- [x] Abnahme Sinan (14.12., mit WhatsApp-Ergänzung)
 - [x] E-0048 im Vault nachführen
-- [ ] Nach OK: Push, Live-Prüfung, Log im Vault
+- [x] Push, Live-Prüfung (curl + iPhone), Log im Vault, A-0010, I-0009
