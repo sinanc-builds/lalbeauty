@@ -17,8 +17,7 @@
     "maps_url": "https://www.google.com/maps/search/?api=1&query=Z%C3%BCrcherstrasse+1%2C+8104+Weiningen",
     "telefon": "079 672 99 55",
     "telefon_link": "+41796729955",
-    "whatsapp": null,
-    "_offen_whatsapp": "⚠ WhatsApp noch nicht bestätigt, darum nirgends verlinkt",
+    "whatsapp_nummer": "41796729955",
     "email": "ahu@lalbeauty.ch",
     "instagram": "lalbeautybyahu",
     "instagram_url": "https://www.instagram.com/lalbeautybyahu",
@@ -48,7 +47,8 @@
     "termin": "Termin vereinbaren",
     "anrufen": "Anrufen",
     "instagram": "Instagram",
-    "hinweis_buchung": "Termine vorerst per Telefon oder Instagram, die Online-Buchung folgt."
+    "whatsapp": "WhatsApp",
+    "hinweis_buchung": "Termine vorerst per Telefon, WhatsApp oder Instagram, die Online-Buchung folgt."
   },
 
   "hero": {
@@ -56,8 +56,7 @@
     "alt": "Empfang eines Beauty-Studios mit Schriftzug «Less drama. More lashes.» an der Wand",
     "ort": "Beauty Studio · Weiningen ZH",
     "titel": "Wimpern, Brauen, Körper und Waxing.",
-    "text": "Mit Ruhe, Präzision und über zehn Jahren Erfahrung.",
-    "_offen": "⚠ «über zehn Jahren Erfahrung»: durchgehende Tätigkeit seit 2013 von Ahu bestätigen (W-0013)"
+    "text": "Mit Ruhe, Präzision und über zehn Jahren Erfahrung."
   },
 
   "vertrauen": [
@@ -154,7 +153,7 @@
   "preise": {
     "kick": "Treatments & Pricing",
     "titel": "Behandlungen und Preise.",
-    "text": "Alle Preise in CHF. Termine per Telefon oder Instagram, bezahlt wird im Studio.",
+    "text": "Alle Preise in CHF. Termine per Telefon, WhatsApp oder Instagram, bezahlt wird im Studio.",
     "_offen": "⚠ «ab»-Preise (Auffüllen, Brauen zupfen, Oberlippe/Kinn, Gesicht): genauer Preis im Studio, von Ahu bestätigen (W-0012)",
     "kategorien": [
       {
@@ -232,7 +231,7 @@
   "aufruf": {
     "kick": "Your beauty. Your moment.",
     "titel": ["Make time", "for yourself."],
-    "text": "Rufen Sie an oder schreiben Sie auf Instagram, Ahu findet einen Termin, der passt. Bezahlt wird im Studio."
+    "text": "Rufen Sie an oder schreiben Sie per WhatsApp oder Instagram, Ahu findet einen Termin, der passt. Bezahlt wird im Studio."
   },
 
   "faq": {

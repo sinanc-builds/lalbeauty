@@ -147,6 +147,9 @@ async function bilderSchreiben(): Promise<void> {
 
 const s = site.studio;
 const telHref = `tel:${s.telefon_link}`;
+// WhatsApp nur als einfacher Link (kein Skript, kein Widget, nichts von Meta eingebunden)
+if (!/^\d{8,15}$/.test(s.whatsapp_nummer)) throw new Error('studio.whatsapp_nummer: nur Ziffern im internationalen Format, z. B. 41796729955');
+const waHref = `https://wa.me/${s.whatsapp_nummer}`;
 const cssVersion = kurzHash(readFileSync(join(SITE, 'assets', 'css', 'main.css')));
 
 function kopf(titel: string, beschreibung: string, extra = ''): string {
@@ -186,7 +189,7 @@ function fusszeile(): string {
 <div><img class="fusslogo" src="/assets/img/logo.svg" alt="${esc(s.name)}" width="1000" height="659" loading="lazy"></div>
 <div><h2>${esc(f.studio)}</h2><p>${esc(s.strasse)}<br>${esc(s.plz_ort)}<br><a href="${esc(s.maps_url)}" rel="noopener">${esc(f.maps)}</a>${park}</p></div>
 <div><h2>${esc(f.termine)}</h2><p>${zeiten}</p></div>
-<div><h2>${esc(f.kontakt)}</h2><p><a href="${telHref}">${esc(s.telefon)}</a><br><a href="mailto:${esc(s.email)}">${esc(s.email)}</a><br><a href="${esc(s.instagram_url)}" rel="noopener">Instagram @${esc(s.instagram)}</a></p></div>
+<div><h2>${esc(f.kontakt)}</h2><p><a href="${telHref}">${esc(s.telefon)}</a><br><a href="${waHref}" rel="noopener">WhatsApp</a><br><a href="mailto:${esc(s.email)}">${esc(s.email)}</a><br><a href="${esc(s.instagram_url)}" rel="noopener">Instagram @${esc(s.instagram)}</a></p></div>
 </div>
 <div class="recht"><span>${esc(site.regeln.absage_text)}</span><span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · © ${esc(f.jahr)} ${esc(s.name)}</span></div>
 </div></footer>`;
@@ -194,7 +197,7 @@ function fusszeile(): string {
 
 function handyleiste(): string {
   const a = site.aktionen;
-  return `<div class="handyleiste"><a class="btn" href="${telHref}">${esc(a.anrufen)}</a><a class="btn hell" href="${esc(s.instagram_url)}" rel="noopener">${esc(a.instagram)}</a></div>`;
+  return `<div class="handyleiste"><a class="btn" href="${telHref}">${esc(a.termin)}</a><a class="btn hell" href="${waHref}" rel="noopener">${esc(a.whatsapp)}</a></div>`;
 }
 
 const seite = (kopfHtml: string, inhalt: string): string =>
@@ -296,7 +299,7 @@ ${kategorien}
 
 <section class="aufruf"><div class="wrap">
 <p class="kick">${esc(c.kick)}</p><h2>${c.titel.map(esc).join('<br>')}</h2><p>${esc(c.text)}</p>
-<p class="aktionen"><a class="btn hell" href="${telHref}">${esc(a.anrufen)} ${esc(s.telefon)}</a><a class="btn rand-hell" href="${esc(s.instagram_url)}" rel="noopener">${esc(a.instagram)}</a></p>
+<p class="aktionen"><a class="btn hell" href="${telHref}">${esc(a.anrufen)} ${esc(s.telefon)}</a><a class="btn rand-hell" href="${waHref}" rel="noopener">${esc(a.whatsapp)}</a><a class="btn rand-hell" href="${esc(s.instagram_url)}" rel="noopener">${esc(a.instagram)}</a></p>
 <p class="klein">${esc(a.hinweis_buchung)}</p>
 </div></section>
 ${faq}

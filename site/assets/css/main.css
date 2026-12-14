@@ -197,7 +197,7 @@ details[open] .plus { transform: rotate(45deg); }
   .handyleiste {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 25; gap: 10px;
     padding: 12px 14px calc(12px + env(safe-area-inset-bottom));
-    background: rgba(248, 245, 240, .97); border-top: 1px solid var(--line);
+    background: var(--ivory); border-top: 1px solid var(--line);
   }
   .handyleiste .btn { flex: 1; padding: 15px; }
   .handyleiste .btn.hell { background: transparent; color: var(--black); box-shadow: inset 0 0 0 1px var(--black); }
