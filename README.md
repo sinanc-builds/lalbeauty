@@ -2,17 +2,30 @@
 
 Website von L’AL Beauty, Beauty-Studio in Weiningen ZH. Statische Seite, ausgeliefert von nginx in Docker hinter Traefik.
 
-**Stand:** Phase 1, Platzhalterseite mit `noindex`.
+**Stand:** Phase 2, Startseite nach Mockup v3, weiterhin `noindex`. Termine per Telefon und Instagram, Online-Buchung folgt.
 
 ## Aufbau
 
 | Pfad | Inhalt |
 |---|---|
-| `site/` | ausgelieferte Dateien (HTML, CSS, Schriften, Bilder) |
-| `content/site.json` | einzige Inhaltsdatei (Studio-Angaben, später Leistungen und Preise) |
+| `content/site.json` | einzige Inhaltsdatei: Texte, Leistungen, Preise, Zeiten, Bildzuordnung |
+| `content/seiten/` | Text von Impressum und Datenschutz |
+| `src/img/` | Quellbilder (Kopie aus Vault `Assets/Fotos/Web`, nur genutzte) |
+| `scripts/build.ts` | baut `site/*.html` und Bildvarianten (WebP + JPG) |
+| `site/` | ausgelieferte Dateien; HTML und `assets/img/web/` sind generiert, CSS von Hand |
 | `deploy/docker-compose.yml` | Docker-Projekt `lalbeauty-web` (fetch + web) |
 | `deploy/nginx/` | nginx-Konfiguration und Security-Header |
 | `scripts/test-lokal.sh` | lokaler Test mit nginx für Windows |
+
+## Inhalte ändern
+
+1. `content/site.json` bearbeiten (bzw. Bild in `src/img/` ersetzen)
+2. `npm ci --ignore-scripts` (einmalig), dann `npm run build`
+3. `site/` mitcommitten. Die GitHub Action prüft mit `npm run pruefen`, dass `site/` zu `site.json` passt.
+
+- Felder `_offen` (⚠) erscheinen nicht auf der Seite; der Build listet sie am Schluss auf.
+- `sichtbar: false` blendet einen Abschnitt aus (Resultate, Stimmen, FAQ, Zitat, Leitsatz …).
+- Kennzeichnung hängt am Dateinamen: `symbolbild-*` → «Symbolbild», `*visualisierung*` → «Visualisierung» (E-0048, E-0050).
 
 ## Betrieb
 
@@ -24,7 +37,7 @@ Website von L’AL Beauty, Beauty-Studio in Weiningen ZH. Statische Seite, ausge
 ## Go-live-Checkliste (noindex aufheben)
 
 - `X-Robots-Tag` in `deploy/nginx/headers.inc` entfernen
-- `<meta name="robots">` in allen HTML-Seiten entfernen
+- `seo.indexieren` in `content/site.json` auf `true`, neu bauen
 - `site/robots.txt` auf `Allow` + Sitemap umstellen
 - alle mit ⚠ markierten Platzhalter ersetzen
 

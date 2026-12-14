@@ -16,3 +16,20 @@ Quelle: Vault `75_LALBEAUTY/Wissen/W-0011` (inkl. «Sicherheit in Phase 1»), E-
 - [x] GitHub-Repo öffentlich, Secret Scanning + Push Protection, Dependabot-Alerts, Branch-Schutz `main`
 - [x] Deploy auf VPS (Projekt `lalbeauty-web`), DNS unverändert korrekt, Let’s-Encrypt-Zertifikat, Abnahme per curl
 - [x] Log im Vault nachtragen
+
+# Phase 2 – Startseite nach Mockup v3
+
+Quelle: Mockup v3 (Stand 13.12., 23:22), W-0012, W-0013, E-0039, E-0044, E-0048, E-0050. Freigabe Sinan 14.12.2026.
+
+- [x] Build: `scripts/build.ts` (Node 24, sharp) liest `content/site.json`, schreibt `site/*.html` und Bildvarianten
+- [x] Bilder aus Vault `Assets/Fotos/Web` nach `src/img/` (nur genutzte), Prüfung auf GPS, WebP + JPG, srcset, lazy
+- [x] Kennzeichnung «Visualisierung» (Hero) und «Symbolbild» (symbolbild-*) dezent, auch im alt-Text
+- [x] Inhalte: Texte W-0013, 25 Leistungen mit Dauer aus W-0012, PMU vor Brows, Lashes-Karte mit symbolbild-lashes-werkzeug
+- [x] Ausgeblendet: Results, Stimmen, Zitat, Leitsatz, Studio-Satz, FAQ, Parkplätze
+- [x] Buttons nur Telefon und Instagram, kein «Buchen» pro Zeile, kein WhatsApp
+- [x] Impressum + Datenschutz über dasselbe Gerüst
+- [x] GitHub Action: prüft, dass `site/` zu `site.json` passt
+- [x] Lokaler Test (nginx), Header, keine Fremdanfragen, Screenshots Desktop + iPhone
+- [ ] Abnahme Sinan
+- [x] E-0048 im Vault nachführen
+- [ ] Nach OK: Push, Live-Prüfung, Log im Vault

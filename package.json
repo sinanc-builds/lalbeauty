@@ -1,0 +1,14 @@
+{
+  "name": "lalbeauty",
+  "private": true,
+  "type": "module",
+  "description": "Statische Website lalbeauty.ch – Build aus content/site.json",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.ts",
+    "pruefen": "node scripts/build.ts --pruefen"
+  },
+  "devDependencies": {
+    "sharp": "0.35.6"
+  }
+}

@@ -1,29 +1,263 @@
 {
-  "_hinweis": "Einzige Inhaltsdatei der Website. Ab Phase 2 liest das Build-Skript diese Datei. Werte mit «⚠» sind Platzhalter und vor Go-live zu ersetzen.",
+  "_hinweis": "Einzige Inhaltsdatei der Website. Nach jeder Änderung «npm run build» ausführen. Felder «_offen» (⚠) erscheinen nicht auf der Seite, sondern in der Liste offener Punkte beim Build. «sichtbar: false» blendet einen Abschnitt aus.",
+  "quellen": "Mockup v3 (13.12.2026), W-0012 Servicekatalog, W-0013 Website-Texte, E-0039, E-0045, E-0048, E-0050",
+
+  "seo": {
+    "indexieren": false,
+    "titel": "L’AL Beauty – Beauty Studio in Weiningen ZH",
+    "beschreibung": "L’AL Beauty in Weiningen ZH: Wimpern, Microblading, Brauen, Körperbehandlungen und Waxing bei Ahu Gibilisco."
+  },
+
   "studio": {
     "name": "L’AL Beauty",
     "slogan": "Less Drama. More Lashes.",
     "inhaberin": "Ahu Gibilisco",
     "strasse": "Zürcherstrasse 1",
     "plz_ort": "8104 Weiningen ZH",
+    "maps_url": "https://www.google.com/maps/search/?api=1&query=Z%C3%BCrcherstrasse+1%2C+8104+Weiningen",
     "telefon": "079 672 99 55",
     "telefon_link": "+41796729955",
-    "whatsapp": "⚠ noch nicht bestätigt",
+    "whatsapp": null,
+    "_offen_whatsapp": "⚠ WhatsApp noch nicht bestätigt, darum nirgends verlinkt",
     "email": "ahu@lalbeauty.ch",
     "instagram": "lalbeautybyahu",
-    "instagram_url": "https://www.instagram.com/lalbeautybyahu"
+    "instagram_url": "https://www.instagram.com/lalbeautybyahu",
+    "parkplaetze": { "sichtbar": false, "text": "", "_offen": "⚠ Angabe zu Parkplätzen fehlt" }
   },
+
   "arbeitszeiten": [
-    { "tag": "Montag", "zeiten": ["08.00–11.30", "13.30–19.00"] },
-    { "tag": "Mittwoch", "zeiten": ["16.00–20.00"] },
-    { "tag": "Samstag", "zeiten": ["08.00–13.00"] }
+    { "tag": "Mo", "zeiten": ["08.00–11.30", "13.30–19.00"] },
+    { "tag": "Mi", "zeiten": ["16.00–20.00"] },
+    { "tag": "Sa", "zeiten": ["08.00–13.00"] }
   ],
-  "bereiche": ["Wimpern", "Permanent Make-up", "Körper", "Gesicht"],
-  "leistungen": "⚠ Leistungsmatrix (Behandlung, Dauer, Preis in CHF) folgt von der Inhaberin (A-0005)",
+
   "regeln": {
-    "absage_stunden": 24
+    "absage_stunden": 24,
+    "absage_text": "Absagen bis 24 Stunden vorher. Bei wiederholtem Nichterscheinen wird der Termin verrechnet.",
+    "zahlung": "Bezahlt wird im Studio: bar, TWINT oder Karte."
   },
-  "seo": {
-    "indexieren": false
-  }
+
+  "navigation": [
+    { "text": "Treatments", "ziel": "#treatments" },
+    { "text": "Meet Ahu", "ziel": "#ahu" },
+    { "text": "Studio", "ziel": "#studio" },
+    { "text": "Kontakt", "ziel": "#kontakt" }
+  ],
+
+  "aktionen": {
+    "termin": "Termin vereinbaren",
+    "anrufen": "Anrufen",
+    "instagram": "Instagram",
+    "hinweis_buchung": "Termine vorerst per Telefon oder Instagram, die Online-Buchung folgt."
+  },
+
+  "hero": {
+    "bild": "hero-visualisierung",
+    "alt": "Empfang eines Beauty-Studios mit Schriftzug «Less drama. More lashes.» an der Wand",
+    "ort": "Beauty Studio · Weiningen ZH",
+    "titel": "Wimpern, Brauen, Körper und Waxing.",
+    "text": "Mit Ruhe, Präzision und über zehn Jahren Erfahrung.",
+    "_offen": "⚠ «über zehn Jahren Erfahrung»: durchgehende Tätigkeit seit 2013 von Ahu bestätigen (W-0013)"
+  },
+
+  "vertrauen": [
+    { "gross": "1:1", "klein": "Persönliche Betreuung" },
+    { "gross": "Ein Raum", "klein": "Eine Kundin, Ihre Zeit" },
+    { "gross": "Weiningen", "klein": "Zürcherstrasse 1" },
+    { "gross": "Im Studio", "klein": "Bezahlen bar, TWINT oder Karte" }
+  ],
+
+  "signature": {
+    "kick": "Signature Treatments",
+    "titel": ["Your beauty,", "our craft."],
+    "leitsatz": {
+      "sichtbar": false,
+      "satz": "Wir unterstützen Ihre natürliche Schönheit.",
+      "text": "",
+      "_offen": "⚠ Text zum Leitsatz «natürliche Schönheit» folgt von Marco (W-0013)"
+    },
+    "text": "Bei L’AL Beauty arbeitet Ahu allein und ohne Zeitdruck: ein Termin, eine Kundin, ein Ergebnis, das zu Ihnen passt. Jede Behandlung beruht auf einer Ausbildung, die sie selbst gemacht hat.",
+    "link_text": "Behandlungen ansehen",
+    "karten": [
+      {
+        "kick": "Lashes",
+        "titel": "Good lashes. Good mood.",
+        "text": "Neu-Set 1:1 und Volumen, Auffüllen, Lifting und Färben.",
+        "bild": "symbolbild-lashes-werkzeug",
+        "alt": "Pinzetten, Wimpern-Extensions und Bürstchen auf einem Tuch",
+        "ziel": "lashes",
+        "_offen": "⚠ Echtes Foto behandlung-wimpern-lifting-detail erst mit schriftlicher Einwilligung der Kundin"
+      },
+      {
+        "kick": "Brows & Permanent Make-up",
+        "titel": "Life happens. Brows help.",
+        "text": "Microblading im Fokus, dazu Farbauffrischung, Vitamin Brows, Lifting und Färben. Powderbrows auf Anfrage.",
+        "bild": "symbolbild-brauen-mapping",
+        "alt": "Gezeichnete Braue mit Mapping-Linie, Nahaufnahme",
+        "ziel": "pmu"
+      },
+      {
+        "kick": "Body",
+        "titel": "Wohlbefinden, das man spürt.",
+        "text": "Madero-Massage und Vacuum Fit.",
+        "bild": "symbolbild-madero-werkzeug",
+        "alt": "Holzinstrumente für die Madero-Massage",
+        "ziel": "body",
+        "_offen": "⚠ Schreibweise «Madero» (Zertifikat Makei Beauty 2025) statt «Madeiro» (Preisliste): von Ahu bestätigen"
+      },
+      {
+        "kick": "Waxing",
+        "titel": "Smooth & simple.",
+        "text": "Haarentfernung mit Wachs für Gesicht und Körper.",
+        "bild": "symbolbild-waxing",
+        "alt": "Warmes Wachs für die Haarentfernung",
+        "ziel": "waxing"
+      }
+    ]
+  },
+
+  "resultate": {
+    "sichtbar": false,
+    "_offen": "⚠ Abschnitt «Real Results» bleibt aus, bis echte Vorher/Nachher-Bilder mit Einwilligung vorliegen (E-0044, E-0050)"
+  },
+
+  "ahu": {
+    "kick": "The face behind L’AL Beauty",
+    "titel": "Beauty is personal.",
+    "bild": "ahu-portraet",
+    "alt": "Porträt von Ahu Gibilisco",
+    "zitat": {
+      "sichtbar": false,
+      "text": "",
+      "_offen": "⚠ Persönlicher Satz von Ahu fehlt (W-0013)"
+    },
+    "absaetze": [
+      "2013 hat Ahu ihre Ausbildung zur Eyelash Stylistin abgeschlossen. Aus der Freude an feiner, genauer Arbeit wurde mit den Jahren mehr: 2021 kamen Microblading und Vitamin Brows dazu, 2024 Vakuum-Körperbehandlungen und Waxing, 2025 die Madero-Massage.",
+      "Heute empfängt sie ihre Kundinnen in ihrem eigenen Studio in Weiningen. Ihr ist wichtig, dass das Resultat natürlich wirkt und zu Ihnen passt, und dass Sie sich für die Zeit bei ihr wirklich Zeit nehmen können."
+    ],
+    "ausbildungen": [
+      "Qualified Eyelash Stylist · VIPLASHES Switzerland · 2013",
+      "PhiBrows Craft Master Training (Microblading) · 2021",
+      "Vitamin Brows Workshop · Melon · 2021",
+      "VF100 Professional Vacuum Treatment · 2024",
+      "Wachs-Haarentfernung · Beauty Academy Zürich · 2024",
+      "Madero Mix Body Massage · Makei Beauty · 2025"
+    ],
+    "unterschrift": "Ahu Gibilisco"
+  },
+
+  "stimmen": {
+    "sichtbar": false,
+    "_offen": "⚠ Kundinnenstimmen erst mit echten Google-Bewertungen, keine erfundenen Stimmen"
+  },
+
+  "preise": {
+    "kick": "Treatments & Pricing",
+    "titel": "Behandlungen und Preise.",
+    "text": "Alle Preise in CHF. Termine per Telefon oder Instagram, bezahlt wird im Studio.",
+    "_offen": "⚠ «ab»-Preise (Auffüllen, Brauen zupfen, Oberlippe/Kinn, Gesicht): genauer Preis im Studio, von Ahu bestätigen (W-0012)",
+    "kategorien": [
+      {
+        "id": "lashes",
+        "name": "Lashes",
+        "offen": true,
+        "leistungen": [
+          { "nr": "L1", "name": "Neu-Set 1:1", "text": "Eine Extension pro Naturwimper, für einen natürlichen Look.", "min": 120, "chf": 190, "ab": false },
+          { "nr": "L2", "name": "Neu-Set Volumen", "text": "Mehrere feine Extensions pro Naturwimper, für mehr Fülle.", "min": 130, "chf": 210, "ab": false },
+          { "nr": "L3", "name": "Auffüllen (innert 3 Wochen)", "text": "Lücken schliessen, damit das Set wieder voll wirkt.", "min": 60, "chf": 60, "ab": true },
+          { "nr": "L4", "name": "Wimpernlifting inkl. Färben", "text": "Schwung und Farbe für die eigenen Wimpern.", "min": 60, "chf": 95, "ab": false },
+          { "nr": "L5", "name": "Wimpern färben", "text": "Dunklere Wimpern, ganz ohne Mascara.", "min": 15, "chf": 25, "ab": false }
+        ]
+      },
+      {
+        "id": "pmu",
+        "name": "Permanent Make-up",
+        "leistungen": [
+          { "nr": "P1", "name": "Microblading", "text": "Haarfein gezeichnete, halbpermanente Brauen. Powderbrows (pudrig schattiert) auf Anfrage.", "min": 120, "chf": 590, "ab": false },
+          { "nr": "P2", "name": "Nachbehandlung (nach 4–6 Wochen)", "text": "Kontrolle und Ergänzung nach der Abheilung.", "min": 60, "chf": 50, "ab": false },
+          { "nr": "P3", "name": "Farbauffrischung innert 3 Jahren, eigene Kundin", "text": "Auffrischen der bestehenden Brauen.", "min": 90, "chf": 350, "ab": false },
+          { "nr": "P4", "name": "Farbauffrischung innert 3 Jahren, Fremdarbeit", "text": "Auffrischen von Brauen aus einem anderen Studio.", "min": 120, "chf": 450, "ab": false }
+        ]
+      },
+      {
+        "id": "brows",
+        "name": "Brows",
+        "leistungen": [
+          { "nr": "B1", "name": "Brauen-Lifting", "text": "Brauenhärchen in Form gebracht und fixiert.", "min": 50, "chf": 80, "ab": false },
+          { "nr": "B2", "name": "Brauen färben", "text": "Mehr Definition durch Farbe.", "min": 15, "chf": 20, "ab": false },
+          { "nr": "B3", "name": "Brauen zupfen", "text": "Saubere Form, passend zum Gesicht.", "min": 30, "chf": 25, "ab": true },
+          { "nr": "B4", "name": "Brauen zupfen & färben", "text": "Form und Farbe in einem Termin.", "min": 40, "chf": 40, "ab": false },
+          { "nr": "B5", "name": "Vitamin Brows", "text": "Pflegende Brauenbehandlung.", "min": 50, "chf": 120, "ab": false, "_offen": "⚠ Beschrieb Vitamin Brows von Ahu (W-0012)" }
+        ]
+      },
+      {
+        "id": "body",
+        "name": "Body",
+        "leistungen": [
+          { "nr": "K1", "name": "Madero-Massage", "text": "Körpermassage mit Holzinstrumenten.", "min": 60, "chf": 95, "ab": false, "_offen": "⚠ Schreibweise «Madero» statt «Madeiro» (Preisliste): von Ahu bestätigen" },
+          { "nr": "K2", "name": "Vacuum Fit", "text": "Körperbehandlung mit Vakuum (VF100).", "min": 60, "chf": 95, "ab": false },
+          { "nr": "K3", "name": "Vacuum Fit inkl. Infrarot", "text": "Vakuum-Behandlung kombiniert mit Infrarotwärme.", "min": 60, "chf": 120, "ab": false }
+        ]
+      },
+      {
+        "id": "waxing",
+        "name": "Waxing",
+        "leistungen": [
+          { "nr": "W1", "name": "Oberlippe", "text": "", "min": 15, "chf": 18, "ab": false },
+          { "nr": "W2", "name": "Oberlippe / Kinn", "text": "", "min": 20, "chf": 25, "ab": true },
+          { "nr": "W3", "name": "Gesicht", "text": "", "min": 60, "chf": 40, "ab": true },
+          { "nr": "W4", "name": "Achseln", "text": "", "min": 30, "chf": 25, "ab": false },
+          { "nr": "W5", "name": "Halbe Arme", "text": "", "min": 30, "chf": 40, "ab": false },
+          { "nr": "W6", "name": "Ganze Arme", "text": "", "min": 60, "chf": 52, "ab": false },
+          { "nr": "W7", "name": "Halbe Beine", "text": "", "min": 30, "chf": 52, "ab": false },
+          { "nr": "W8", "name": "Ganze Beine", "text": "", "min": 60, "chf": 80, "ab": false }
+        ]
+      }
+    ]
+  },
+
+  "galerie": {
+    "kick": "Inside L’AL Beauty",
+    "titel": "Your little escape.",
+    "text": { "sichtbar": false, "text": "", "_offen": "⚠ Satz zum Studio und zur Anreise fehlt" },
+    "bilder": [
+      { "bild": "studio-empfang", "alt": "Empfang im Studio L’AL Beauty" },
+      { "bild": "studio-warteraum", "alt": "Warteraum mit Sesseln" },
+      { "bild": "studio-pampas", "alt": "Dekoration mit Pampasgras" },
+      { "bild": "studio-behandlungsliege", "alt": "Behandlungsliege im Studio" },
+      { "bild": "studio-blaetterbild", "alt": "Wandbild mit Blättern im Studio" }
+    ]
+  },
+
+  "aufruf": {
+    "kick": "Your beauty. Your moment.",
+    "titel": ["Make time", "for yourself."],
+    "text": "Rufen Sie an oder schreiben Sie auf Instagram, Ahu findet einen Termin, der passt. Bezahlt wird im Studio."
+  },
+
+  "faq": {
+    "sichtbar": false,
+    "_offen": "⚠ FAQ-Antworten fehlen",
+    "kick": "FAQ",
+    "titel": "Gut zu wissen.",
+    "fragen": [
+      { "frage": "Wie bereite ich mich auf den Termin vor?", "antwort": "" },
+      { "frage": "Wie lange halten Wimpern und Microblading?", "antwort": "" },
+      { "frage": "Was muss ich nach der Behandlung beachten?", "antwort": "" },
+      { "frage": "Wo kann ich parkieren?", "antwort": "" }
+    ]
+  },
+
+  "fuss": {
+    "studio": "Studio",
+    "maps": "Route in Google Maps",
+    "termine": "Termine",
+    "kontakt": "Kontakt",
+    "jahr": 2026
+  },
+
+  "seiten": [
+    { "datei": "impressum", "titel": "Impressum", "_offen": "⚠ Rechtsform und UID fehlen (Platzhalter auf der Seite)" },
+    { "datei": "datenschutz", "titel": "Datenschutz", "_offen": "⚠ Vollständige Datenschutzerklärung und Hosting-Angabe fehlen (Platzhalter auf der Seite)" }
+  ]
 }
